@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cotizador Renta 2026 — Valor Fijo F210</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d9488">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">$</div>
+            <div class="brand-text">
+                <h1>Cotizador Renta 2026</h1>
+                <p>Valor Fijo a Cobrar (AG 2025)</p>
+            </div>
+        </div>
+        <button class="mode-toggle-btn" id="viewModeBtn" onclick="toggleViewMode()">📱 Modo Lista</button>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-info">
+            <span>Progreso del Diagnóstico AG 2025</span>
+            <span id="stepProgressLabel">Paso 1 de 10</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <main class="app-container">
+        
+        <!-- Datos del Cliente y Asesor -->
+        <section class="client-card">
+            <h3>👤 Datos Básicos de Cotización</h3>
+            <div class="form-group">
+                <label for="clientNameInput">Nombre o Razón Social del Cliente</label>
+                <input type="text" id="clientNameInput" class="form-control" placeholder="Ej: María Fernanda Gómez" onchange="saveState()">
+            </div>
+            <div class="form-group">
+                <label for="clientIdInput">Cédula / NIT del Cliente (Opcional)</label>
+                <input type="text" id="clientIdInput" class="form-control" placeholder="Ej: 1.098.765.432" onchange="saveState()">
+            </div>
+            <div class="form-group">
+                <label for="yearInput">Año Gravable a Declarar</label>
+                <select id="yearInput" class="form-control" onchange="saveState()">
+                    <option value="2025" selected>Año Gravable 2025 (Declaración en 2026)</option>
+                    <option value="2024">Año Gravable 2024</option>
+                    <option value="2026">Año Gravable 2026 (Proyección)</option>
+                </select>
+            </div>
+            <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px dashed var(--border-color);">
+                <h4 style="font-size: 0.85rem; color: var(--accent-glow); margin-bottom: 0.6rem; font-weight: 700;">👔 Datos de tu Firma / Asesor Contable (Para el PDF)</h4>
+                <div class="form-group">
+                    <label for="advisorNameInput">Tu Nombre / Empresa Contable</label>
+                    <input type="text" id="advisorNameInput" class="form-control" placeholder="Ej: C.P. Carlos Restrepo - Asesorías" onchange="saveAdvisorInfo()">
+                </div>
+                <div class="form-group">
+                    <label for="advisorPhoneInput">Tu Celular / WhatsApp de Contacto</label>
+                    <input type="text" id="advisorPhoneInput" class="form-control" placeholder="Ej: +57 300 123 4567" onchange="saveAdvisorInfo()">
+                </div>
+            </div>
+        </section>
+
+        <!-- Wizard / Questions Container -->
+        <section id="wizardContainer">
+            <!-- Dynamic questions injected by app.js -->
+        </section>
+
+    </main>
+
+    <!-- Mobile Bottom Sheet (Sticky Footer Summary with Fixed Price) -->
+    <footer class="mobile-bottom-sheet">
+        <div class="sheet-content">
+            <div class="sheet-info">
+                <div class="sheet-price-label">PRECIO FIJO TOTAL A COBRAR</div>
+                <div class="sheet-price-val" id="sheetPriceVal">$350.000 COP</div>
+                <div class="sheet-badge" id="sheetBadge">Puntaje: 0 pts | Nivel I: Básico</div>
+            </div>
+            <div class="sheet-actions">
+                <button class="btn-action-icon btn-whatsapp" onclick="openWhatsAppShare()" title="Enviar por WhatsApp">
+                    💬 WhatsApp
+                </button>
+                <button class="btn-action-icon btn-pdf" id="btnDownloadPdf" onclick="generateAndDownloadPDF()" title="Guardar PDF Cotización">
+                    🖨️ Guardar PDF
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Share Modal -->
+    <div class="modal-overlay" id="whatsappModal">
+        <div class="modal-body">
+            <div class="modal-title">💬 Enviar Cotización por WhatsApp</div>
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Se ha generado el siguiente resumen listo para enviar al cliente:</p>
+            <div class="quote-preview-text" id="modalQuoteText"></div>
+            <div class="modal-btns">
+                <button class="btn-nav btn-prev" onclick="closeModal()">Cerrar</button>
+                <button class="btn-nav btn-prev" style="background: #334155; color: white;" onclick="copyQuoteText()">📋 Copiar</button>
+                <button class="btn-nav btn-next" style="background: #25D366; color: #0b0f19;" onclick="sendWhatsAppDirect()">📲 Enviar WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

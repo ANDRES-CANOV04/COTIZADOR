@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tarifas Renta 2026 — Año Gravable 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --border-color: #334155;
+            --accent-teal: #0d9488;
+            --accent-teal-glow: #14b8a6;
+            --accent-amber: #d97706;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --emerald-bg: rgba(16, 185, 129, 0.1);
+            --emerald-border: #10b981;
+            --rose-bg: rgba(244, 63, 94, 0.1);
+            --rose-border: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #0d9488, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .market-range {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .range-box {
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid;
+            backdrop-filter: blur(10px);
+        }
+
+        .range-box.min {
+            background-color: var(--emerald-bg);
+            border-color: var(--emerald-border);
+        }
+
+        .range-box.max {
+            background-color: var(--rose-bg);
+            border-color: var(--rose-border);
+        }
+
+        .range-box h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .range-box.min h3 { color: #34d399; }
+        .range-box.max h3 { color: #fb7185; }
+
+        .range-box .price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .range-box p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .question-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .question-card:hover {
+            border-color: var(--accent-teal);
+        }
+
+        .question-card h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .question-card h4 span.num {
+            background-color: var(--accent-teal);
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            padding: 0.85rem 1rem;
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background-color: var(--bg-card-hover);
+            border-color: #475569;
+        }
+
+        .option-label input[type="radio"] {
+            margin-top: 0.2rem;
+            accent-color: var(--accent-teal-glow);
+            width: 18px;
+            height: 18px;
+        }
+
+        .option-label .opt-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #f1f5f9;
+        }
+
+        .option-label .opt-pts {
+            margin-left: auto;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.4rem;
+        }
+
+        .summary-sticky {
+            position: sticky;
+            bottom: 1.5rem;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(16px);
+            border: 2px solid var(--accent-teal-glow);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .summary-info h3 {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .summary-info .final-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .summary-info .level-badge {
+            display: inline-block;
+            margin-top: 0.3rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background-color: rgba(13, 148, 136, 0.2);
+            color: #2dd4bf;
+            border: 1px solid #0d9488;
+        }
+
+        .actions-btn {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.85rem 1.5rem;
+            border-radius: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0d9488, #0284c7);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #334155;
+            color: white;
+        }
+
+        @media(max-width: 768px) {
+            .market-range { grid-template-columns: 1fr; }
+            .summary-sticky { flex-direction: column; text-align: center; }
+            .actions-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Calculadora de Tarifas Renta 2026</h1>
+        <p>Declaración de Renta Persona Natural — Año Gravable 2025 (UVT 2025: $49.799 COP)</p>
+    </header>
+
+    <!-- Rangos de Mercado 2026 -->
+    <div class="market-range">
+        <div class="range-box min">
+            <h3>Valor Mínimo Recomendado (2026)</h3>
+            <div class="price">$350.000 COP</div>
+            <p>Mínimo ético para asalariados o pensionados sin contabilidad, 1 cédula, patrimonio &lt; $300M y hasta 5 certificados.</p>
+        </div>
+        <div class="range-box max">
+            <h3>Valor Máximo de Mercado (2026)</h3>
+            <div class="price">$6.000.000 COP +</div>
+            <p>Aplica para patrimonios elevados (&gt; $1.500M), múltiples cédulas, activos en el exterior (F160), extemporaneidad o correcciones.</p>
+        </div>
+    </div>
+
+    <!-- Formulario 10 Preguntas AG 2025 -->
+    <form id="calcForm">
+        <div class="calculator-grid">
+
+            <!-- Q1 -->
+            <div class="question-card">
+                <h4><span class="num">1</span> ¿Cuál es el perfil principal del contribuyente en 2025?</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">Asalariado / Pensionado único (Sin contabilidad)</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="25" onchange="calculateScore()">
+                        <div><div class="opt-title">Rentista de Capital / Independiente / Servicios Profesionales</div></div>
+                        <span class="opt-pts">+25 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="50" onchange="calculateScore()">
+                        <div><div class="opt-title">Comerciante / Agricultor / Obligado a llevar Contabilidad</div></div>
+                        <span class="opt-pts">+50 pts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-card">
+                <h4><span class="num">2</span> Patrimonio Bruto a 31 de Diciembre de 2025 (UVT 2025: $49.799)</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">Hasta $300 Millones COP (&lt; ~6.024 UVT)</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="20" onchange="calculateScore()">
+                        <div><div class="opt-title">Entre $300M y $1.000 Millones COP (~6.024 a 20.080 UVT)</div></div>
+                        <span class="opt-pts">+20 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="40" onchange="calculateScore()">
+                        <div><div class="opt-title">Entre $1.000M y $3.000 Millones COP (~20.080 a 60.240 UVT)</div></div>
+                        <span class="opt-pts">+40 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="65" onchange="calculateScore()">
+                        <div><div class="opt-title">Superior a $3.000 Millones COP (&gt; 60.240 UVT — Patrimonio Alto/VIP)</div></div>
+                        <span class="opt-pts">+65 pts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-card">
+                <h4><span class="num">3</span> Ingresos Brutos Anuales del Año Gravable 2025</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">Hasta 1.400 UVT (&lt; ~$69,7 Millones COP)</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="15" onchange="calculateScore()">
+                        <div><div class="opt-title">Entre 1.400 y 4.500 UVT (~$69,7M - $224,1M COP)</div></div>
+                        <span class="opt-pts">+15 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="35" onchange="calculateScore()">
+                        <div><div class="opt-title">Entre 4.500 y 10.000 UVT (~$224,1M - $498M COP)</div></div>
+                        <span class="opt-pts">+35 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="60" onchange="calculateScore()">
+                        <div><div class="opt-title">Superior a 10.000 UVT (&gt; $498 Millones COP)</div></div>
+                        <span class="opt-pts">+60 pts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-card">
+                <h4><span class="num">4</span> ¿Posee Activos en el Exterior (Formulario 160 AG 2025)?</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">No posee bienes ni cuentas bancarias fuera de Colombia</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="40" onchange="calculateScore()">
+                        <div><div class="opt-title">Sí posee activos en el exterior (requiere Formulario 160 DIAN)</div></div>
+                        <span class="opt-pts">+40 pts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-card">
+                <h4><span class="num">5</span> Venta de Activos Fijos o Ganancias Ocasionales en el año 2025</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">Sin ventas de inmuebles ni vehículos en 2025</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="20" onchange="calculateScore()">
+                        <div><div class="opt-title">Venta de 1 bien inmueble o vehículo</div></div>
+                        <span class="opt-pts">+20 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="40" onchange="calculateScore()">
+                        <div><div class="opt-title">Múltiples ventas de inmuebles, herencias o adjudicaciones notariales</div></div>
+                        <span class="opt-pts">+40 pts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question-card">
+                <h4><span class="num">6</span> Ingresos por Dividendos, Criptoactivos o Acciones Bursátiles</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">No maneja dividendos ni inversiones de alto riesgo/criptomonedas</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="30" onchange="calculateScore()">
+                        <div><div class="opt-title">Sí percibe dividendos, opera en bolsa o maneja criptoactivos (Binance, P2P)</div></div>
+                        <span class="opt-pts">+30 pts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question-card">
+                <h4><span class="num">7</span> Volumen de Certificados y Extractos Bancarios 2025</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">Entre 1 y 5 certificados estándar</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="15" onchange="calculateScore()">
+                        <div><div class="opt-title">Entre 6 y 15 certificados de retención y bancos</div></div>
+                        <span class="opt-pts">+15 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="30" onchange="calculateScore()">
+                        <div><div class="opt-title">Más de 15 certificados o extractos detallados mes a mes</div></div>
+                        <span class="opt-pts">+30 pts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question-card">
+                <h4><span class="num">8</span> Deducciones y Beneficios Tributarios Especiales AG 2025</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">Deducciones estándar (Dependientes sencillos / Salud básica)</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="20" onchange="calculateScore()">
+                        <div><div class="opt-title">Deducciones avanzadas (AFC, FVP, Prepagada, Intereses, Costos con soporte electrónico)</div></div>
+                        <span class="opt-pts">+20 pts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question-card">
+                <h4><span class="num">9</span> Estado de la Declaración en Calendario DIAN 2026</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">Declaración en fechas ordinarias 2026 (A tiempo)</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="30" onchange="calculateScore()">
+                        <div><div class="opt-title">Extemporánea (Requiere liquidación de sanción e intereses art. 641 ET)</div></div>
+                        <span class="opt-pts">+30 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="50" onchange="calculateScore()">
+                        <div><div class="opt-title">Corrección de año anterior / Respuesta a Emplazamiento DIAN (art. 644 ET)</div></div>
+                        <span class="opt-pts">+50 pts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question-card">
+                <h4><span class="num">10</span> Número de Cédulas Tributarias Afectadas en Formulario 210</h4>
+                <div class="options-list">
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="0" checked onchange="calculateScore()">
+                        <div><div class="opt-title">1 Cédula (Solo Rentas de Trabajo o Pensiones)</div></div>
+                        <span class="opt-pts">+0 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="20" onchange="calculateScore()">
+                        <div><div class="opt-title">2 Cédulas (Trabajo + Capital o No Laborales)</div></div>
+                        <span class="opt-pts">+20 pts</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="45" onchange="calculateScore()">
+                        <div><div class="opt-title">3 o más Cédulas + Dividendos + Ganancia Ocasional</div></div>
+                        <span class="opt-pts">+45 pts</span>
+                    </label>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    <!-- Resumen Sticky -->
+    <div class="summary-sticky">
+        <div class="summary-info">
+            <h3>Honorario Sugerido 2026:</h3>
+            <div class="final-price" id="finalPrice">$350.000 COP</div>
+            <div class="level-badge" id="levelBadge">Puntaje: 0 pts | Nivel I: Básico</div>
+        </div>
+        <div class="actions-btn">
+            <button class="btn btn-secondary" onclick="window.print()">Imprimir / Guardar en PDF</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateScore() {
+        const form = document.getElementById('calcForm');
+        let totalPts = 0;
+        
+        for (let i = 1; i <= 10; i++) {
+            const selected = form.querySelector(`input[name="q${i}"]:checked`);
+            if (selected) {
+                totalPts += parseInt(selected.value);
+            }
+        }
+
+        let calculatedFixed = 350000;
+        let levelText = `Puntaje: ${totalPts} pts | `;
+
+        if (totalPts <= 35) {
+            calculatedFixed = 350000 + (totalPts * 3800);
+            levelText += "Nivel I: Básico";
+        } else if (totalPts <= 85) {
+            calculatedFixed = 490000 + ((totalPts - 35) * 7800);
+            levelText += "Nivel II: Intermedio";
+        } else if (totalPts <= 150) {
+            calculatedFixed = 900000 + ((totalPts - 85) * 11500);
+            levelText += "Nivel III: Avanzado";
+        } else if (totalPts <= 230) {
+            calculatedFixed = 1700000 + ((totalPts - 150) * 17500);
+            levelText += "Nivel IV: Complejo";
+        } else {
+            calculatedFixed = 3200000 + ((totalPts - 230) * 25000);
+            levelText += "Nivel V: VIP / Especializado";
+        }
+
+        let priceText = '$' + Math.round(calculatedFixed).toLocaleString('es-CO') + ' COP';
+
+        document.getElementById('finalPrice').innerText = priceText;
+        document.getElementById('levelBadge').innerText = levelText;
+    }
+
+    // Initial run
+    calculateScore();
+</script>
+
+</body>
+</html>
